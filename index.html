@@ -1658,8 +1658,9 @@ function aplicarCapas() {
 document.querySelectorAll('.capa-btn').forEach(b => b.onclick = e => {
   e.stopPropagation(); const k = b.dataset.capa; capa[k] = !capa[k];
   // el flujo es una vista aparte: apaga las capas del gráfico y viceversa
-  if (k === 'flujo' && capa.flujo) capa.olas = capa.dia = false;
-  if (k !== 'flujo' && k !== 'leer' && capa[k]) capa.flujo = false;
+  // "Cómo leer el mar" explica el gráfico del año, no el flujo: las dos usan el mismo lugar del panel, así que van por separado
+  if (k === 'flujo' && capa.flujo) capa.olas = capa.dia = capa.leer = false;
+  if (k !== 'flujo' && capa[k]) capa.flujo = false;
   // "Otros años" va sola: al prenderla se apaga todo lo demás, y al tocar cualquier otra se apaga ella
   if (k === 'antes' && capa.antes) Object.keys(capa).forEach(c => { if (c !== 'antes') capa[c] = false; });
   if (k !== 'antes' && capa[k]) capa.antes = false;
